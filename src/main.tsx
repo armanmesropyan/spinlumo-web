@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { content, type Lang } from './content'
 import './style.css'
+import { legal as legalContent } from './legal'
 
 const base = import.meta.env.BASE_URL
 const asset = (file: string) => base + file
@@ -33,7 +34,7 @@ function App() {
       </div>
     </div></header>
     <main>
-      {legal ? <article className="container legal"><a className="back" href={base}>← {t.home}</a><h1>{t[legal]}</h1><p className="notice">{t.draft}</p>{(legal==='privacy'?t.privacySections:t.termsSections).map(([title,body])=><section key={title}><h2>{title}</h2><p>{body}</p></section>)}</article> :
+      {legal ? <article className="container legal"><a className="back" href={base}>← {t.home}</a><h1>{t[legal]}</h1>{legalContent[lang][legal].map(([title,body])=><section key={title}><h2>{title}</h2><p>{body}</p></section>)}</article> :
       <>
       <section className="container hero">
         <div className="hero-copy"><span className="pill"><span className="dot"/>{t.soon}</span><h1>{t.h}<br/><span className="gradient">{t.accent}</span></h1><p>{t.intro}</p><a className="button" href="#features">{t.cta} <span aria-hidden="true">↗</span></a></div>
